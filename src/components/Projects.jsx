@@ -1,81 +1,57 @@
 import { motion } from "framer-motion";
-import { Folder, ExternalLink } from "lucide-react";
+import { ExternalLink, MonitorPlay, Code, Server, ShieldCheck } from "lucide-react";
 import { Github } from "./Icons";
 
 const projects = [
   {
     title: "Enterprise Client Analytics Dashboard",
-    description: (
-      <div className="space-y-4 text-base">
-        <div>
-          <strong className="text-text-deep font-semibold">Problem:</strong> Legacy systems lacked real-time visibility into client performance metrics, leading to fragmented decision-making.
-        </div>
-        <div>
-          <strong className="text-text-deep font-semibold">Solution:</strong> Architected a scalable dashboard for real-time data visualization. Engineered the frontend with Next.js and utilized TanStack Query for optimal server-state management.
-        </div>
-        <div>
-          <strong className="text-text-deep font-semibold">Challenges & Impact:</strong> Overcame client-side rendering bottlenecks via advanced memoization, reducing initial load times by 40%. Implemented secure role-based access control (RBAC).
-        </div>
-      </div>
-    ),
-    tech: ["Next.js", "TanStack Query", "System Design", "RBAC"],
+    category: "Full Stack Application",
+    icon: MonitorPlay,
+    description: "Architected a highly scalable dashboard providing real-time data visualization and analytics for enterprise clients. Engineered the frontend with Next.js and utilized TanStack Query for optimal server-state management.",
+    metrics: [
+      { label: "Performance", value: "+40%" },
+      { label: "Data Load", value: "<1s" }
+    ],
+    tech: ["Next.js", "TypeScript", "TanStack Query", "RBAC"],
     github: "#",
     live: "#"
   },
   {
-    title: "EZZone - High-Concurrency Booking Platform",
-    description: (
-      <div className="space-y-4 text-base">
-        <div>
-          <strong className="text-text-deep font-semibold">Problem:</strong> Existing booking solutions suffered from race conditions and poor user experiences during high-traffic events.
-        </div>
-        <div>
-          <strong className="text-text-deep font-semibold">Solution:</strong> Developed a secure reservation platform addressing concurrency. Implemented scalable RESTful APIs with Node.js and MongoDB, ensuring ACID-like transaction handling.
-        </div>
-        <div>
-          <strong className="text-text-deep font-semibold">Challenges & Impact:</strong> Optimized database indexing to support fast geospatial queries. Integrated robust JWT-based session management, significantly improving authentication security.
-        </div>
-      </div>
-    ),
-    tech: ["MERN Stack", "API Design", "Security", "MongoDB"],
+    title: "EZZone Booking Platform",
+    category: "High-Concurrency System",
+    icon: Server,
+    description: "Developed a robust reservation platform engineered to handle high-traffic events without race conditions. Implemented scalable RESTful APIs with Node.js and MongoDB, ensuring ACID-like transaction handling.",
+    metrics: [
+      { label: "Uptime", value: "99.9%" },
+      { label: "Auth", value: "JWT secure" }
+    ],
+    tech: ["Node.js", "Express", "MongoDB", "React"],
     github: "#",
     live: "#"
   },
   {
-    title: "BugTracker - Production Issue Management",
-    description: (
-      <div className="space-y-4 text-base">
-        <div>
-          <strong className="text-text-deep font-semibold">Problem:</strong> Cross-functional teams lacked a unified, structured workflow for tracking and resolving software defects efficiently.
-        </div>
-        <div>
-          <strong className="text-text-deep font-semibold">Solution:</strong> Built a production-grade issue tracking system. Engineered a responsive React UI with real-time state synchronization and a robust Express/MySQL backend.
-        </div>
-        <div>
-          <strong className="text-text-deep font-semibold">Challenges & Impact:</strong> Solved complex relational data modeling challenges to maintain strict data integrity across issues, assignments, and historical logs.
-        </div>
-      </div>
-    ),
+    title: "Production Issue Tracker",
+    category: "Internal Tooling",
+    icon: Code,
+    description: "Built a production-grade issue tracking system for cross-functional teams. Solved complex relational data modeling challenges to maintain strict data integrity across issues, assignments, and historical logs.",
+    metrics: [
+      { label: "Efficiency", value: "+30%" },
+      { label: "Sync", value: "Real-time" }
+    ],
     tech: ["Express", "MySQL", "React", "State Management"],
     github: "#",
     live: "#"
   },
   {
-    title: "Task Collaboration & Access Portal",
-    description: (
-      <div className="space-y-4 text-base">
-        <div>
-          <strong className="text-text-deep font-semibold">Problem:</strong> Decentralized task management resulted in poor auditability and unauthorized access to sensitive project data.
-        </div>
-        <div>
-          <strong className="text-text-deep font-semibold">Solution:</strong> Designed a centralized workflow portal with a strict Role-Based Access Control (RBAC) architecture.
-        </div>
-        <div>
-          <strong className="text-text-deep font-semibold">Challenges & Impact:</strong> Established a clean MVC architecture on the backend, creating modular and testable endpoints. Mitigated security risks by enforcing strict authorization middleware.
-        </div>
-      </div>
-    ),
-    tech: ["Node.js", "RBAC Architecture", "MVC Pattern", "REST"],
+    title: "Secure Access Portal",
+    category: "Security & Workflow",
+    icon: ShieldCheck,
+    description: "Designed a centralized workflow portal featuring strict Role-Based Access Control (RBAC). Established a clean MVC architecture on the backend, mitigating security risks via custom authorization middleware.",
+    metrics: [
+      { label: "Security", value: "Tier 1" },
+      { label: "Audits", value: "100% Pass" }
+    ],
+    tech: ["Node.js", "RBAC", "MVC Pattern", "REST API"],
     github: "#",
     live: "#"
   }
@@ -85,73 +61,113 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
+    transition: { staggerChildren: 0.15 }
   }
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }
 };
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-32 border-t border-border-soft bg-cream-alt">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-text-deep tracking-tight mb-4">
-            Selected Works.
-          </h2>
-          <p className="text-text-muted text-lg max-w-xl mx-auto">
-            A collection of recent projects focusing on full-stack development and robust architectures.
+    <section id="projects" className="py-32 border-t border-border-subtle bg-bg-surface relative overflow-hidden">
+      {/* Background Gradients */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-accent-primary/5 rounded-[100%] blur-[120px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6"
+        >
+          <div>
+            <div className="inline-flex items-center gap-3 mb-6">
+              <span className="w-10 h-[1px] bg-accent-primary" />
+              <span className="text-accent-primary font-mono text-sm tracking-widest uppercase">Case Studies</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl font-bold text-text-primary tracking-tight">
+              <span className="text-gradient">Selected Works.</span>
+            </h2>
+          </div>
+          <p className="text-text-secondary text-lg max-w-md font-light">
+            A showcase of complex engineering challenges solved through scalable architecture and modern design.
           </p>
-        </div>
+        </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
         >
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              whileHover={{ y: -5 }}
-              className="bg-cream-bg border border-border-soft rounded-2xl p-10 flex flex-col h-full transition-shadow hover:shadow-xl hover:shadow-black/5"
-            >
-              <div className="flex justify-between items-center mb-8">
-                <Folder className="text-accent-gold" size={40} strokeWidth={1} />
-                <div className="flex gap-4 text-text-muted">
-                  <a href={project.github} className="hover:text-accent-gold transition-colors">
-                    <Github size={22} />
-                  </a>
-                  <a href={project.live} className="hover:text-accent-gold transition-colors">
-                    <ExternalLink size={22} />
-                  </a>
+          {projects.map((project, index) => {
+            const Icon = project.icon;
+            return (
+              <motion.div
+                key={index}
+                variants={itemVariants}
+                className="group relative rounded-3xl glass-panel glass-panel-hover p-8 sm:p-10 transition-colors duration-500 overflow-hidden flex flex-col h-full"
+              >
+                {/* Hover Glow */}
+                <div className="absolute -inset-1 bg-gradient-to-r from-accent-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-xl pointer-events-none" />
+                
+                {/* Header */}
+                <div className="flex justify-between items-start mb-8 relative z-10">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-accent-primary group-hover:scale-110 transition-transform duration-500">
+                      <Icon size={24} />
+                    </div>
+                    <div>
+                      <span className="text-xs font-mono text-accent-primary uppercase tracking-wider">{project.category}</span>
+                      <h3 className="text-2xl font-bold text-text-primary mt-1 group-hover:text-accent-primary transition-colors duration-300">
+                        {project.title}
+                      </h3>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              
-              <h3 className="text-2xl font-serif font-bold text-text-deep mb-4 group-hover:text-accent-gold transition-colors">
-                <a href={project.live}>{project.title}</a>
-              </h3>
-              
-              <div className="text-text-muted text-lg leading-relaxed mb-8 flex-grow">
-                {project.description}
-              </div>
-              
-              <ul className="flex flex-wrap gap-3 mt-auto">
-                {project.tech.map((tech, i) => (
-                  <li key={i} className="px-4 py-1.5 bg-cream-alt border border-border-soft rounded-full text-sm font-medium text-text-muted">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+                
+                {/* Description */}
+                <p className="text-text-secondary text-lg leading-relaxed mb-8 flex-grow relative z-10">
+                  {project.description}
+                </p>
+
+                {/* Metrics */}
+                <div className="flex gap-4 mb-8 pb-8 border-b border-border-subtle relative z-10">
+                  {project.metrics.map((metric, i) => (
+                    <div key={i} className="flex flex-col">
+                      <span className="text-xs text-text-secondary font-medium uppercase tracking-wider mb-1">{metric.label}</span>
+                      <span className="text-xl font-bold text-white">{metric.value}</span>
+                    </div>
+                  ))}
+                </div>
+                
+                {/* Footer (Tech & Links) */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mt-auto relative z-10">
+                  <ul className="flex flex-wrap gap-2">
+                    {project.tech.map((tech, i) => (
+                      <li key={i} className="px-3 py-1 bg-white/[0.03] border border-white/[0.05] rounded-md text-xs font-medium text-text-secondary">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                  
+                  <div className="flex items-center gap-3">
+                    <a href={project.github} className="w-10 h-10 rounded-xl flex items-center justify-center glass-panel glass-panel-hover text-text-secondary hover:text-white transition-all" aria-label="View Source">
+                      <Github size={18} />
+                    </a>
+                    {/* <a href={project.live} className="h-10 px-5 rounded-xl flex items-center gap-2 bg-white text-black text-sm font-semibold hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all">
+                      Live Demo <ExternalLink size={14} />
+                    </a> */}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
+import { Code2, Server, Database, Cloud, Layout, Wrench } from "lucide-react";
 
 const skillCategories = [
   {
     title: "Frontend Engineering",
+    icon: Layout,
     skills: [
       { name: "React.js", core: true },
       { name: "Next.js", core: true },
@@ -15,6 +17,7 @@ const skillCategories = [
   },
   {
     title: "Backend Engineering",
+    icon: Server,
     skills: [
       { name: "Node.js", core: true },
       { name: "Express.js", core: true },
@@ -25,25 +28,18 @@ const skillCategories = [
   },
   {
     title: "Databases & Storage",
+    icon: Database,
     skills: [
       { name: "MongoDB", core: true },
       { name: "MySQL", core: false },
       { name: "Data Modeling", core: false },
-      { name: "Query Optimization", core: false }
-    ]
-  },
-  {
-    title: "DevOps & Cloud",
-    skills: [
-      { name: "Git & Version Control", core: true },
-      { name: "CI/CD Pipelines", core: false },
-      { name: "AWS Fundamentals", core: false },
-      { name: "Deployment Strategies", core: false },
-      { name: "Vercel / Netlify", core: false }
+      { name: "Query Optimization", core: false },
+      { name: "Redis", core: false }
     ]
   },
   {
     title: "System Architecture",
+    icon: Code2,
     skills: [
       { name: "MVC Pattern", core: true },
       { name: "RBAC Security", core: false },
@@ -52,10 +48,22 @@ const skillCategories = [
     ]
   },
   {
+    title: "DevOps & Cloud",
+    icon: Cloud,
+    skills: [
+      { name: "Git & GitHub", core: true },
+      { name: "CI/CD Pipelines", core: false },
+      { name: "AWS Fundamentals", core: false },
+      { name: "Deployment Strategies", core: false },
+      { name: "Docker Basic", core: false }
+    ]
+  },
+  {
     title: "Ecosystem Tools",
+    icon: Wrench,
     skills: [
       { name: "TanStack Query", core: true },
-      { name: "shadcn/ui", core: false },
+      { name: "Framer Motion", core: false },
       { name: "Postman", core: false },
       { name: "Agile / Scrum", core: false }
     ]
@@ -66,64 +74,90 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
+    transition: { staggerChildren: 0.1 }
   }
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
+  hidden: { opacity: 0, y: 15 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
 };
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-32 border-t border-border-soft">
-      <div className="max-w-4xl mx-auto px-6">
+    <section id="skills" className="py-32 border-t border-border-subtle bg-bg-base relative overflow-hidden">
+      {/* Decorative Background Pattern */}
+      <div 
+        className="absolute inset-0 opacity-[0.02] pointer-events-none" 
+        style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '32px 32px' }}
+      />
+      <div className="absolute right-0 top-1/2 w-96 h-96 bg-accent-primary/5 rounded-full blur-[100px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="text-center mb-20"
         >
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-serif font-bold text-text-deep tracking-tight mb-4">
-              Skills.
-            </h2>
-            <p className="text-text-muted text-lg max-w-xl mx-auto">
-              Technologies and tools I use to bring ideas to life.
-            </p>
+          <div className="inline-flex items-center justify-center gap-3 mb-6">
+            <span className="w-10 h-[1px] bg-accent-primary" />
+            <span className="text-accent-primary font-mono text-sm tracking-widest uppercase">Expertise</span>
+            <span className="w-10 h-[1px] bg-accent-primary" />
           </div>
+          <h2 className="text-4xl sm:text-5xl font-bold text-text-primary tracking-tight mb-6">
+            <span className="text-gradient">Technical Arsenal.</span>
+          </h2>
+          <p className="text-text-secondary text-lg max-w-2xl mx-auto font-light">
+            A comprehensive overview of the technologies, architectures, and tools I leverage to build production-ready applications.
+          </p>
+        </motion.div>
 
-          <div className="space-y-12">
-            {skillCategories.map((category, idx) => (
-              <div key={idx} className="flex flex-col md:flex-row md:items-start gap-4 md:gap-12">
-                <h3 className="text-xl font-serif font-bold text-text-deep md:w-48 pt-1">{category.title}</h3>
-                <motion.div
-                  className="flex flex-wrap gap-3 flex-1"
-                  variants={containerVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-50px" }}
-                >
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+        >
+          {skillCategories.map((category, idx) => {
+            const Icon = category.icon;
+            return (
+              <motion.div
+                key={idx}
+                variants={itemVariants}
+                className="glass-panel glass-panel-hover p-8 rounded-3xl group relative overflow-hidden flex flex-col h-full"
+              >
+                {/* Subtle gradient hover effect */}
+                <div className="absolute top-0 right-0 w-32 h-32 bg-accent-primary/10 rounded-full blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="p-3 bg-white/[0.03] rounded-xl text-accent-primary border border-white/[0.05] group-hover:scale-110 group-hover:bg-accent-primary/10 transition-all duration-300">
+                    <Icon size={24} />
+                  </div>
+                  <h3 className="text-xl font-bold text-text-primary group-hover:text-accent-primary transition-colors">
+                    {category.title}
+                  </h3>
+                </div>
+
+                <div className="flex flex-wrap gap-2.5">
                   {category.skills.map((skill, index) => (
-                    <motion.div
+                    <span
                       key={index}
-                      variants={itemVariants}
-                      className={`px-5 py-2.5 rounded-full text-sm font-medium border ${
+                      className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors border ${
                         skill.core
-                          ? "bg-accent-gold text-white border-accent-gold shadow-sm"
-                          : "bg-cream-alt text-text-muted border-border-soft"
+                          ? "bg-accent-primary/10 text-accent-primary border-accent-primary/20"
+                          : "bg-white/[0.03] text-text-secondary border-white/[0.05] hover:bg-white/[0.08]"
                       }`}
                     >
                       {skill.name}
-                    </motion.div>
+                    </span>
                   ))}
-                </motion.div>
-              </div>
-            ))}
-          </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

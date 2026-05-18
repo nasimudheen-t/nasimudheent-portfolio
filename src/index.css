@@ -7,6 +7,37 @@ html {
 }
 
 body {
-  @apply bg-black text-white antialiased;
-  font-family: "DM Sans", sans-serif;
+  @apply bg-black text-white antialiased selection:bg-red-500/30 selection:text-white;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Custom Scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ef4444;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  @apply bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] shadow-[0_8px_32px_rgba(0,0,0,0.5)];
+}
+.glass-panel-hover {
+  @apply hover:bg-white/[0.04] hover:border-white/[0.1] hover:shadow-[0_8px_40px_rgba(239,68,68,0.08)] transition-all duration-500;
+}
+
+/* Typography utilities */
+.text-gradient {
+  @apply text-transparent bg-clip-text bg-gradient-to-r from-white to-text-secondary;
+}
+.text-gradient-accent {
+  @apply text-transparent bg-clip-text bg-gradient-to-r from-accent-primary to-red-600;
 }

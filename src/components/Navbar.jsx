@@ -35,10 +35,10 @@ const Navbar = memo(() => {
   }, []);
 
   return (
-    <header className={`fixed top-0 w-full z-50 transition-all duration-500 ${isScrolled ? "translate-y-0 bg-cream-bg/95 backdrop-blur-md border-b border-border-soft py-4 shadow-sm" : "-translate-y-full opacity-0"}`}>
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <a href="#hero" className="text-2xl font-serif font-bold tracking-tight text-text-deep">
-          NT<span className="text-accent-gold">.</span>
+    <header className={`fixed top-0 w-full z-50 transition-all duration-500 ${isScrolled ? "translate-y-0 bg-black/80 backdrop-blur-xl border-b border-white/[0.05] py-4 shadow-[0_4px_30px_rgba(0,0,0,0.5)]" : "-translate-y-full opacity-0"}`}>
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <a href="#hero" className="text-2xl font-black tracking-tight text-white flex items-center gap-1 group">
+          NT<span className="text-accent-primary group-hover:scale-125 transition-transform duration-300 inline-block">.</span>
         </a>
         
         {/* Desktop Nav */}
@@ -48,27 +48,27 @@ const Navbar = memo(() => {
               key={link.name}
               href={link.href}
               onClick={() => setActive(link.name)}
-              className={`text-sm font-medium transition-colors relative pb-1 ${
-                active === link.name ? "text-text-deep" : "text-text-muted hover:text-text-deep"
+              className={`text-sm font-semibold transition-colors relative pb-1 ${
+                active === link.name ? "text-white" : "text-text-secondary hover:text-white"
               }`}
             >
               {link.name}
               {active === link.name && (
-                <span className="absolute left-0 bottom-0 w-full h-[2px] bg-accent-gold transform-gpu"></span>
+                <span className="absolute left-0 -bottom-1 w-full h-[2px] bg-accent-primary transform-gpu rounded-full shadow-[0_0_8px_rgba(239,68,68,0.5)]"></span>
               )}
             </a>
           ))}
         </nav>
 
         {/* Mobile Nav Toggle */}
-        <button className="md:hidden text-text-deep" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+        <button className="md:hidden text-white" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-cream-bg border-b border-border-soft shadow-lg py-4 px-6 flex flex-col gap-4">
+        <div className="md:hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-b border-white/[0.05] shadow-2xl py-6 px-6 flex flex-col gap-6">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -77,8 +77,8 @@ const Navbar = memo(() => {
                 setActive(link.name);
                 setIsMobileMenuOpen(false);
               }}
-              className={`text-lg font-medium transition-colors ${
-                active === link.name ? "text-accent-gold" : "text-text-deep"
+              className={`text-lg font-bold transition-colors ${
+                active === link.name ? "text-accent-primary" : "text-white/70 hover:text-white"
               }`}
             >
               {link.name}
